@@ -529,3 +529,217 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+:root {
+    --forest: #183e36;
+    --sky: #b6cfca;
+    --snow: #f7f5ee;
+    --grass: #cbb98c;
+    --sunset: #a94f32;
+    --stone: #202c28;
+    --muted: #68746e;
+    --line: rgba(32, 44, 40, .14);
+    color: var(--stone);
+    background: var(--snow);
+}
+
+body { min-width: 320px; background: var(--snow); }
+:focus-visible { outline-color: var(--sunset); }
+.site-header {
+    background: linear-gradient(180deg, rgba(17, 38, 34, .58), transparent);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.header-inner { height: 88px; }
+.brand-mark { width: 42px; height: 39px; color: var(--grass); }
+.brand-name { letter-spacing: .16em; }
+.main-nav { gap: clamp(16px, 2.3vw, 34px); }
+.main-nav > a { position: relative; }
+.main-nav > a::after {
+    position: absolute;
+    right: 0;
+    bottom: -8px;
+    left: 0;
+    height: 1px;
+    background: var(--grass);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s ease;
+}
+.main-nav > a:hover::after { transform: scaleX(1); }
+.language-switcher { border-color: rgba(255,255,255,.24); }
+.language-link.is-active, .language-link:hover { color: var(--forest); background: var(--grass); }
+
+.hero { background: #244c45; }
+.hero-sky {
+    background: linear-gradient(125deg, #315c56 0%, #73928c 45%, #c39b76 100%);
+    background-size: 180% 180%;
+}
+.hero::after { inset: 24% 0 0; background: linear-gradient(180deg, transparent, rgba(17,38,34,.2) 28%, rgba(15,35,31,.72)); }
+.hero-content { width: min(1280px, calc(100% - 112px)); }
+.hero h1, .page-hero h1, .detail-cover h1 {
+    font-weight: 600;
+    letter-spacing: -.075em;
+    text-wrap: balance;
+}
+.hero h1 { max-width: 820px; font-size: clamp(58px, 8vw, 116px); }
+.hero-copy { max-width: 520px; font-size: 16px; }
+.hero-eyebrow, .eyebrow-light { color: #f4e8d0; }
+.hero-eyebrow > span, .eyebrow-light > span { background: var(--grass); opacity: 1; }
+.mountain-far path { fill: #8d9990; }
+.mountain-mid path { fill: #486d62; }
+.mountain-front path { fill: #183e36; }
+.search-panel {
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 6px;
+    box-shadow: 0 22px 65px rgba(11,30,26,.24);
+}
+.search-field { color: var(--muted); }
+.field-icon { color: var(--sunset); }
+.button { border-radius: 4px; letter-spacing: .045em; text-transform: uppercase; }
+.button-accent { background: var(--sunset); }
+.button-accent:hover { background: #873e28; }
+.button-forest { background: var(--forest); }
+.button-forest:hover { background: #102f29; }
+
+.eyebrow { color: var(--sunset); font-size: 10px; letter-spacing: .2em; }
+.eyebrow > span { background: var(--sunset); }
+.section-heading h2, .values-intro h2, .detail-copy h2 {
+    font-weight: 500;
+    letter-spacing: -.06em;
+    text-wrap: balance;
+}
+.popular-section { padding-top: 112px; padding-bottom: 122px; }
+.tour-grid { gap: 22px; }
+.tour-card {
+    overflow: hidden;
+    border: 1px solid rgba(32,44,40,.09);
+    border-radius: 5px;
+    background: #fffefa;
+    box-shadow: 0 8px 26px rgba(30,46,40,.045);
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+.tour-card:hover { box-shadow: 0 18px 42px rgba(30,46,40,.13); }
+.tour-image-wrap { border-radius: 0; background: #d7ded6; }
+.tour-region { border-radius: 3px; border-color: rgba(255,255,255,.4); background: rgba(24,62,54,.7); }
+.image-arrow { color: white; background: var(--sunset); }
+.tour-card-info { padding: 18px 18px 19px; }
+.tour-card-info h3 { font-weight: 600; }
+.tour-card-info > div > span { color: var(--muted); }
+.tour-card-info strong { color: var(--forest); }
+.values-section {
+    background: #e9eee7;
+    border-top: 1px solid rgba(24,62,54,.08);
+    border-bottom: 1px solid rgba(24,62,54,.08);
+}
+.value-icon { border-radius: 4px; background: #d7e1d8; }
+.value-icon svg { stroke: var(--sunset); }
+.value-index { color: #8a7958; }
+.region-chip { border-color: rgba(24,62,54,.25); border-radius: 4px; }
+.region-chip:hover { border-color: var(--forest); background: var(--forest); }
+.text-link { border-color: rgba(169,79,50,.48); color: var(--sunset); }
+
+.site-footer { color: rgba(255,255,255,.82); background: #142f2a; }
+.footer-inner { padding-top: 64px; }
+.footer-brand .brand-mark { color: var(--grass); }
+.footer-links > strong, .footer-contact > strong { color: var(--grass); letter-spacing: .08em; text-transform: uppercase; }
+.footer-bottom { border-color: rgba(255,255,255,.14); }
+
+.page-hero { min-height: 470px; background: #244c45; }
+.page-hero-image {
+    background-image:
+        linear-gradient(90deg, rgba(15,38,33,.76), rgba(15,38,33,.24) 68%, rgba(15,38,33,.12)),
+        linear-gradient(0deg, rgba(15,38,33,.48), transparent 76%),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85");
+    filter: saturate(.82);
+}
+.page-hero-content { padding-bottom: 73px; }
+.page-hero h1 { font-weight: 500; }
+.catalog-section { padding-top: 50px; }
+.catalog-filters, .booking-form-section, .contact-details, .booking-summary {
+    border-color: rgba(32,44,40,.12);
+    border-radius: 5px;
+    background: #fffefa;
+    box-shadow: 0 12px 32px rgba(30,46,40,.045);
+}
+.catalog-filters { padding: 24px; }
+.catalog-filters input, .catalog-filters select,
+.form-field input, .form-field select, .form-field textarea {
+    border-color: rgba(32,44,40,.18);
+    border-radius: 3px;
+    background: #fbfaf6;
+}
+.catalog-filters input:focus, .catalog-filters select:focus,
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(24,62,54,.1);
+}
+.filter-search > span, .filter-field > span, .filter-field legend { color: var(--forest); }
+.filter-reset, .catalog-card-type { color: var(--sunset); }
+.catalog-tour-card { border-radius: 5px; }
+.catalog-tour-card:hover { transform: translateY(-4px); }
+.catalog-card-info { padding: 17px 18px 18px; }
+.catalog-card-facts { border-color: var(--line); }
+.catalog-card-facts b { color: var(--muted); }
+.catalog-card-price strong { color: var(--forest); }
+.catalog-meta h2 { font-weight: 500; }
+.empty-state { border-color: rgba(169,79,50,.32); border-radius: 5px; }
+.empty-state > span { color: var(--sunset); }
+
+.detail-cover { min-height: 630px; }
+.detail-cover-shade {
+    background: linear-gradient(90deg, rgba(13,34,30,.76), rgba(13,34,30,.08) 80%),
+        linear-gradient(0deg, rgba(13,34,30,.64), transparent 78%);
+}
+.detail-body { gap: 8%; }
+.detail-facts { border-color: var(--line); }
+.detail-facts span { color: var(--muted); }
+.booking-card { border: 1px solid rgba(32,44,40,.12); border-radius: 5px; background: #fffefa; box-shadow: 0 18px 48px rgba(24,47,40,.09); }
+.departure-option { border-color: rgba(32,44,40,.13); border-radius: 4px; background: #fbfaf6; }
+.departure-date, .departure-price { color: var(--forest); }
+.departure-full { border-radius: 3px; color: #763c2d; background: #f4e8df; }
+.tour-gallery { padding-top: 46px; }
+.gallery-main, .gallery-thumbnail { border-radius: 4px; }
+.gallery-thumbnail.is-active { border-color: var(--sunset); }
+.detail-section h2 { font-weight: 500; }
+.itinerary-list::before { background: rgba(169,79,50,.28); }
+.itinerary-list li::before { border-color: var(--sunset); }
+.itinerary-day, .contact-details > div > a, .contact-details > div > strong { color: var(--forest); }
+.detail-list li::before, .packing-list li::before { color: var(--sunset); }
+.related-tours { padding-bottom: 120px; }
+
+.booking-form-section { padding: 32px; }
+.booking-form-section h2 { font-weight: 500; }
+.booking-summary { border-radius: 5px; }
+.booking-total strong { color: var(--forest); }
+.consent-field a { color: var(--sunset); }
+.confirmation-page { background: radial-gradient(ellipse at 50% 30%, #e4ebe2, var(--snow) 64%); }
+.confirmation-card { border-color: rgba(32,44,40,.1); border-radius: 5px; background: #fffefa; box-shadow: 0 24px 70px rgba(24,47,40,.1); }
+.confirmation-check { border-radius: 4px; color: var(--forest); background: #e4ebe2; }
+.confirmation-number { border-radius: 4px; background: #f0eee5; }
+.confirmation-number strong { color: var(--sunset); }
+
+.region-card { border-radius: 4px; }
+.region-card-shade { background: linear-gradient(180deg, rgba(13,34,30,.04) 10%, rgba(13,34,30,.85) 100%); }
+.region-card-content > strong { font-weight: 500; }
+.editorial-copy h2, .contact-copy h2, .privacy-section h2 { font-weight: 500; }
+.editorial-copy > p, .contact-copy > p, .privacy-section > p { color: #59665f; }
+.template-notice { border-left-color: var(--sunset); background: #f0ebe0; }
+.faq-list { border-top-color: rgba(32,44,40,.16); }
+.faq-item { border-bottom-color: rgba(32,44,40,.16); }
+.faq-item summary > span { color: var(--sunset); }
+.contact-details { padding: 12px 28px; }
+.error-page { min-height: 75vh; }
+
+@media (max-width: 760px) {
+    .header-inner { height: 76px; }
+    .main-nav { background: rgba(20,47,42,.98); }
+    .hero-content { width: calc(100% - 44px); }
+    .hero h1 { font-size: clamp(50px, 12vw, 78px); }
+    .section-heading h2, .values-intro h2 { font-weight: 500; }
+    .tour-card-info { padding: 15px; }
+    .page-hero { min-height: 410px; }
+    .page-hero-content { padding-bottom: 48px; }
+    .detail-cover { min-height: 590px; }
+    .booking-form-section { padding: 22px 16px; }
+}
