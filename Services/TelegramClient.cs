@@ -51,9 +51,31 @@ public sealed class TelegramClient(HttpClient http, IOptions<TelegramOptions> op
             return false;
         }
 
-        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        timeout.CancelAfter(TimeSpan.FromSeconds(8));
-        return await SendMessageAsync(chatId, html, timeout.Token);
+        for (var attempt = 1; attempt <= 3; attempt++)
+        {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeout.CancelAfter(TimeSpan.FromSeconds(8));
+            if (await SendMessageAsync(chatId, html, timeout.Token))
+            {
+                logger.LogInformation("Telegram booking notification delivered on attempt {Attempt}.", attempt);
+                return true;
+            }
+
+            if (attempt < 3)
+            {
+                try
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(attempt * 2), cancellationToken);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+            }
+        }
+
+        logger.LogError("Telegram booking notification could not be delivered after 3 attempts.");
+        return false;
     }
 
     public async Task DeleteWebhookAsync(CancellationToken cancellationToken)

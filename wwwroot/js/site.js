@@ -14,6 +14,12 @@
             navigation.classList.remove("is-open");
             menuButton.focus();
         });
+        navigation.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                menuButton.setAttribute("aria-expanded", "false");
+                navigation.classList.remove("is-open");
+            });
+        });
     }
 
     document.querySelectorAll(".language-link").forEach((link) => {
@@ -106,6 +112,18 @@
 
     const bookingForm = document.querySelector("[data-booking-form]");
     if (bookingForm) {
+        const submitButton = bookingForm.querySelector('button[type="submit"]');
+        let submitted = false;
+        bookingForm.addEventListener("submit", () => {
+            if (submitted) return;
+            submitted = true;
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.setAttribute("aria-busy", "true");
+                submitButton.innerHTML = "…";
+            }
+        });
+
         const guestInputs = [...bookingForm.querySelectorAll("[data-guest-count]")];
         const total = bookingForm.querySelector("[data-booking-total]");
         const guestSummary = bookingForm.querySelector("[data-summary-guests]");

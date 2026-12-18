@@ -106,7 +106,7 @@ public sealed class BookModel(TourCatalog catalog, BookingService bookings, ITex
             bookingNumber, Tour.Name, departure.Date, departure.Time, Adults, Children,
             (Adults + Children) * departure.PricePerPersonKgs,
             FirstName!.Trim(), LastName!.Trim(), Email!.Trim(), Phone!.Trim(), Citizenship!.Trim(),
-            Messenger!, Comment, Language));
+            Messenger!, Comment, Language), cancellationToken);
 
         return RedirectToPage("/Tours/BookingConfirmed", new { lang = Language, slug = Tour.Slug, bookingNumber });
     }

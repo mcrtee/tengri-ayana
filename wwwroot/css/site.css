@@ -601,6 +601,12 @@ body { min-width: 320px; background: var(--snow); }
 .button-accent:hover { background: #873e28; }
 .button-forest { background: var(--forest); }
 .button-forest:hover { background: #102f29; }
+.button:disabled, .button[aria-busy="true"] {
+    cursor: wait;
+    opacity: .72;
+    transform: none;
+    box-shadow: none;
+}
 
 .eyebrow { color: var(--sunset); font-size: 10px; letter-spacing: .2em; }
 .eyebrow > span { background: var(--sunset); }
@@ -742,4 +748,452 @@ body { min-width: 320px; background: var(--snow); }
     .page-hero-content { padding-bottom: 48px; }
     .detail-cover { min-height: 590px; }
     .booking-form-section { padding: 22px 16px; }
+}
+
+/* Expedition edition */
+:root {
+    --ink: #171916;
+    --sand: #d8c7a2;
+    --terra: #bd5b3b;
+    --forest: #173f35;
+    --snow: #f3efe5;
+    --stone: #242620;
+}
+
+body {
+    background:
+        radial-gradient(circle at 85% 8%, rgba(189,91,59,.055), transparent 18rem),
+        var(--snow);
+}
+
+.header-inner {
+    border-bottom: 1px solid rgba(255,255,255,.18);
+}
+
+.brand-name {
+    letter-spacing: .16em;
+}
+
+.main-nav {
+    letter-spacing: .025em;
+}
+
+.main-nav > a {
+    position: relative;
+}
+
+.main-nav > a::after {
+    position: absolute;
+    right: 0;
+    bottom: -11px;
+    left: 0;
+    height: 2px;
+    background: var(--sand);
+    content: "";
+    transform: scaleX(0);
+    transition: transform .22s ease;
+}
+
+.main-nav > a:hover::after {
+    transform: scaleX(1);
+}
+
+.language-switcher {
+    border-color: rgba(216,199,162,.55);
+}
+
+.language-link.is-active,
+.language-link:hover {
+    color: var(--ink);
+    background: var(--sand);
+}
+
+.hero {
+    min-height: 760px;
+    background: #1b2824;
+}
+
+.hero-sky {
+    background:
+        linear-gradient(115deg, rgba(23,63,53,.96) 0%, rgba(44,72,62,.74) 48%, rgba(189,91,59,.30) 100%);
+}
+
+.hero::after {
+    background:
+        linear-gradient(180deg, transparent 20%, rgba(20,24,21,.18) 52%, rgba(20,24,21,.82) 100%);
+}
+
+.hero-content {
+    padding-bottom: 24px;
+}
+
+.hero h1 {
+    max-width: 960px;
+    font-size: clamp(64px, 8.4vw, 124px);
+    line-height: .91;
+    letter-spacing: -.078em;
+    text-transform: uppercase;
+}
+
+.hero h1 br {
+    display: block;
+}
+
+.hero-copy {
+    max-width: 550px;
+    border-left: 2px solid var(--sand);
+    padding-left: 18px;
+}
+
+.hero-eyebrow,
+.eyebrow-light {
+    color: var(--sand);
+}
+
+.search-panel {
+    width: min(850px, 100%);
+    border: 0;
+    border-radius: 2px;
+    background: rgba(243,239,229,.98);
+}
+
+.search-button {
+    border-radius: 2px;
+    background: var(--terra);
+}
+
+.search-button:hover {
+    background: #9f492f;
+}
+
+.mountain-far path { fill: #8d9388; }
+.mountain-mid path { fill: #52675d; }
+.mountain-front path { fill: #173f35; }
+
+.popular-section,
+.catalog-section,
+.regions-directory,
+.detail-body,
+.booking-page-section,
+.editorial-page,
+.contact-section,
+.faq-section {
+    border-top: 0;
+}
+
+.section-heading h2,
+.values-intro h2,
+.detail-copy h2,
+.editorial-copy h2,
+.contact-copy h2,
+.privacy-section h2 {
+    font-weight: 600;
+    letter-spacing: -.065em;
+}
+
+.tour-card,
+.catalog-tour-card,
+.region-card,
+.booking-card,
+.booking-form-section,
+.booking-summary,
+.catalog-filters,
+.contact-details,
+.confirmation-card {
+    border: 1px solid rgba(23,63,53,.13);
+    border-radius: 0;
+}
+
+.tour-card {
+    background: #faf7ef;
+}
+
+.tour-image-wrap {
+    border-radius: 0;
+}
+
+.tour-region {
+    border: 0;
+    border-radius: 2px;
+    background: rgba(23,63,53,.9);
+    text-transform: uppercase;
+    letter-spacing: .11em;
+}
+
+.image-arrow {
+    border-radius: 0;
+    background: var(--terra);
+}
+
+.tour-card-info strong,
+.catalog-card-price strong,
+.departure-date,
+.departure-price,
+.booking-total strong {
+    color: var(--terra);
+}
+
+.values-section {
+    background:
+        linear-gradient(135deg, rgba(216,199,162,.18), transparent 45%),
+        #e7e3d7;
+}
+
+.value-icon {
+    border-radius: 0;
+    background: var(--forest);
+}
+
+.value-icon svg {
+    stroke: var(--sand);
+}
+
+.value-index {
+    color: var(--terra);
+}
+
+.region-chip {
+    border-radius: 0;
+    border-width: 1px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.region-chip:hover {
+    background: var(--terra);
+    border-color: var(--terra);
+}
+
+.page-hero,
+.detail-cover {
+    background: #173f35;
+}
+
+.page-hero h1,
+.detail-cover h1 {
+    max-width: 1080px;
+    font-weight: 600;
+    letter-spacing: -.075em;
+    text-transform: uppercase;
+}
+
+.page-hero-image,
+.detail-cover {
+    filter: saturate(.78) contrast(1.05);
+}
+
+.page-hero-image {
+    background-position: center 48%;
+}
+
+.eyebrow {
+    color: var(--terra);
+}
+
+.eyebrow > span {
+    background: var(--terra);
+}
+
+.eyebrow-light {
+    color: var(--sand);
+}
+
+.eyebrow-light > span {
+    background: var(--sand);
+}
+
+.text-link {
+    border-bottom: 2px solid var(--terra);
+    color: var(--terra);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.button,
+.button-accent,
+.button-forest {
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: .11em;
+}
+
+.button-accent {
+    background: var(--terra);
+}
+
+.button-accent:hover {
+    background: #963f29;
+}
+
+.catalog-filters,
+.booking-form-section,
+.booking-summary,
+.contact-details,
+.confirmation-card {
+    background: #faf7ef;
+}
+
+.catalog-filters input,
+.catalog-filters select,
+.form-field input,
+.form-field select,
+.form-field textarea {
+    border-radius: 0;
+    background: #f4f0e6;
+}
+
+.catalog-card-type,
+.filter-reset,
+.consent-field a,
+.confirmation-number strong {
+    color: var(--terra);
+}
+
+.catalog-card-facts {
+    border-color: rgba(23,63,53,.12);
+}
+
+.departure-option {
+    border-radius: 0;
+    background: #f7f3e8;
+}
+
+.departure-full {
+    border-radius: 0;
+}
+
+.gallery-main,
+.gallery-thumbnail,
+.gallery-dialog,
+.confirmation-number,
+.faq-item,
+.template-notice {
+    border-radius: 0;
+}
+
+.itinerary-list::before {
+    background: rgba(189,91,59,.32);
+}
+
+.itinerary-list li::before {
+    border: 2px solid var(--terra);
+}
+
+.itinerary-day {
+    color: var(--terra);
+}
+
+.faq-list {
+    border-top: 1px solid rgba(23,63,53,.24);
+}
+
+.faq-item {
+    border-bottom: 1px solid rgba(23,63,53,.24);
+}
+
+.faq-item summary > span {
+    color: var(--terra);
+}
+
+.region-card {
+    overflow: hidden;
+}
+
+.region-card-shade {
+    background:
+        linear-gradient(180deg, rgba(23,63,53,.02), rgba(23,63,53,.18) 38%, rgba(17,25,21,.92) 100%);
+}
+
+.region-card-content {
+    text-shadow: 0 2px 18px rgba(0,0,0,.22);
+}
+
+.region-card-link b {
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.62);
+    border-radius: 50%;
+    color: white;
+}
+
+.site-footer {
+    background: #14231f;
+}
+
+.footer-brand .brand-mark,
+.footer-links > strong,
+.footer-contact > strong,
+.footer-bottom {
+    color: var(--sand);
+}
+
+.confirmation-page {
+    background:
+        linear-gradient(rgba(23,63,53,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23,63,53,.04) 1px, transparent 1px),
+        var(--snow);
+    background-size: 28px 28px;
+}
+
+.confirmation-check {
+    border-radius: 0;
+    background: var(--sand);
+}
+
+@media (max-width: 760px) {
+    .header-inner {
+        border-bottom: 0;
+    }
+
+    .hero {
+        min-height: 720px;
+    }
+
+    .hero h1 {
+        max-width: 520px;
+        font-size: clamp(48px, 14vw, 72px);
+        line-height: .94;
+    }
+
+    .hero-copy {
+        max-width: 390px;
+        padding-left: 14px;
+    }
+
+    .main-nav {
+        border-radius: 0;
+        background: rgba(20,35,31,.98);
+    }
+
+    .search-panel {
+        border-radius: 0;
+    }
+
+    .page-hero h1,
+    .detail-cover h1 {
+        line-height: .98;
+    }
+
+    .tour-card,
+    .catalog-tour-card,
+    .region-card,
+    .booking-card,
+    .booking-form-section,
+    .booking-summary,
+    .catalog-filters,
+    .contact-details,
+    .confirmation-card {
+        border-left: 0;
+        border-right: 0;
+    }
+
+    .region-card {
+        border: 0;
+    }
+
+    .footer-inner {
+        border-top: 1px solid rgba(216,199,162,.16);
+    }
 }
